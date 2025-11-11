@@ -1,6 +1,24 @@
-import { FaClock, FaStar, FaAward, FaBuilding, FaDesktop } from "react-icons/fa";
+"use client";
+import React from "react";
+import {
+  FaClock,
+  FaStar,
+  FaAward,
+  FaBuilding,
+  FaDesktop,
+} from "react-icons/fa";
 
 const Page = () => {
+  // -------- Scroll Function with Offset (for smooth scroll under navbar) --------
+  const scrollToConsultation = () => {
+    const section = document.getElementById("consultation-section");
+    if (section) {
+      const offset = 100; // adjust based on navbar height
+      const position = section.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: position, behavior: "smooth" });
+    }
+  };
+
   return (
     <section className="relative z-10 w-full overflow-visible">
       {/* ==================== Video Section ==================== */}
@@ -16,7 +34,7 @@ const Page = () => {
         </video>
 
         {/* Overlay */}
-        <div className="absolute inset-0 bg-black/50"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/20"></div>
 
         {/* Hero Content */}
         <div className="relative z-20 flex flex-col justify-center items-start h-full max-w-4xl px-6 sm:px-10 text-white">
@@ -48,16 +66,26 @@ const Page = () => {
             </span>
           </div>
 
-          {/* Button */}
-          <button className="text-white uppercase tracking-[0.25em] border-b-[2px] border-[#C29150] pb-1 hover:text-[#C29150] hover:border-[#C29150] transition-all duration-300">
-            Learn More
-          </button>
+          {/* CTAs */}
+          <div className="flex flex-col sm:flex-row items-start gap-3">
+            <button
+              onClick={scrollToConsultation}
+              className="btn-primary text-sm uppercase tracking-[0.15em]"
+            >
+              Book Consultation
+            </button>
+            <button
+              onClick={scrollToConsultation} // ✅ Learn More now scrolls too
+              className="btn-secondary text-sm uppercase tracking-[0.15em]"
+            >
+              Learn More
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* ==================== White Section ==================== */}
-      {/* Adds extra white space only in mobile for spacing the blue section */}
-      <div className="bg-white h-[250px] sm:h-[180px] md:h-[220px] relative z-10"></div>
+      {/* ==================== White Section (Spacer) ==================== */}
+      <div className="bg-white h-[120px] sm:h-[100px] md:h-[120px] relative z-10"></div>
 
       {/* ==================== Floating Info Box (Mobile) ==================== */}
       <div
@@ -91,36 +119,74 @@ const Page = () => {
         </div>
       </div>
 
-      {/* ==================== Floating Info Box (Desktop) ==================== */}
+      {/* ==================== Floating Info Box + FORM (Desktop) ==================== */}
       <div
         className="
           hidden sm:flex 
-          absolute left-1/2 transform -translate-x-1/2 -translate-y-[130%]
+          absolute left-1/2 transform translate-x-20 -translate-y-[85%]
           bg-[#0D1B2A] text-white 
-          py-10 px-10 
-          w-[80%] lg:w-[70%]
-          rounded-md justify-around items-center 
+          py-10 px-8 
+          w-[60%] lg:w-[40%]
+          rounded-md justify-between items-start 
           shadow-2xl border border-[#13263D]
           z-[100]
-          bottom-0
+          bottom-[-80px]
         "
       >
-        <div className="flex items-center gap-3 text-[15px]">
-          <FaClock className="text-[#C29150] text-2xl" />
-          <span>Out of hours aftercare</span>
+        {/* Info Boxes in a single vertical column */}
+        <div className="flex flex-col gap-4 pr-8">
+          <div className="flex items-center gap-3 text-[15px]">
+            <FaClock className="text-[#C29150] text-xl" />
+            <span>Out of hours aftercare</span>
+          </div>
+          <div className="flex items-center gap-3 text-[15px]">
+            <FaStar className="text-[#C29150] text-xl" />
+            <span>5 star rated hospital</span>
+          </div>
+          <div className="flex items-center gap-3 text-[15px]">
+            <FaAward className="text-[#C29150] text-xl" />
+            <span>Award winning surgical team</span>
+          </div>
+          <div className="flex items-center gap-3 text-[15px]">
+            <FaBuilding className="text-[#C29150] text-xl" />
+            <span>State of the art facilities</span>
+          </div>
         </div>
-        <div className="flex items-center gap-3 text-[15px]">
-          <FaStar className="text-[#C29150] text-2xl" />
-          <span>5 star rated hospital</span>
-        </div>
-        <div className="flex items-center gap-3 text-[15px]">
-          <FaAward className="text-[#C29150] text-2xl" />
-          <span>Award winning surgical team</span>
-        </div>
-        <div className="flex items-center gap-3 text-[15px]">
-          <FaBuilding className="text-[#C29150] text-2xl" />
-          <span>State of the art facilities</span>
-        </div>
+
+        {/* Contact Form (Slimmer Width) */}
+        <form className="bg-white text-[#0D1B2A] rounded-lg p-3 w-[260px] flex flex-col gap-2 shadow-lg">
+          <h3 className="text-[#C29150] font-semibold text-[16px] mb-1 uppercase tracking-wide text-center">
+            Book Consultation
+          </h3>
+
+          <input
+            type="text"
+            placeholder="Full Name"
+            className="border border-gray-300 rounded-md px-3 py-1.5 text-[13px] focus:outline-none focus:border-[#C29150]"
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            className="border border-gray-300 rounded-md px-3 py-1.5 text-[13px] focus:outline-none focus:border-[#C29150]"
+          />
+          <input
+            type="tel"
+            placeholder="Phone Number"
+            className="border border-gray-300 rounded-md px-3 py-1.5 text-[13px] focus:outline-none focus:border-[#C29150]"
+          />
+          <textarea
+            placeholder="Message / Treatment Interest"
+            rows={2}
+            className="border border-gray-300 rounded-md px-3 py-1.5 text-[13px] focus:outline-none focus:border-[#C29150]"
+          />
+
+          <button
+            type="submit"
+            className="bg-[#C29150] hover:bg-[#a6763f] text-white text-[13px] font-semibold py-2 rounded-md transition-all duration-300"
+          >
+            BOOK NOW
+          </button>
+        </form>
       </div>
     </section>
   );

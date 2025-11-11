@@ -8,7 +8,7 @@ import Facelift from "./components/Facelift"
 import FaceRejuvenation from "./components/FaceRejuvenation"
 import Benefits from "./components/Benefits"
 import Beforeandafter from "./components/Beforeandafter"
-import Enquire from "./components/Enquire"
+
 import Types from "./components/Types"
 import Key from "./components/Key"
 import AboutYourSurgeon from "./components/AboutYourSurgeon"
@@ -16,7 +16,7 @@ import Feedback from "./components/Feedback"
 import Readyto from "./components/Readyto"
 import Consultant from "./components/Consultant"
 import Footer from "./components/Footer"
-import StickyConsultationButton from "./components/StickyConsultationButton"
+import TrustBar from "./components/TrustBar"
 const Page = () => {
   return (
    
@@ -24,12 +24,13 @@ const Page = () => {
       <TopHeading/>
       <Navbar/>
       <HeroSection/>
+      <TrustBar/>
       <Procedure/>
       <Facelift/>
       <FaceRejuvenation/>
       <Benefits/>
       <Beforeandafter/>
-      <Enquire/>
+      
       <Types/>
       <Key/>
       <AboutYourSurgeon/>
@@ -37,7 +38,6 @@ const Page = () => {
       <Readyto/>
       <Consultant/>
       <Footer/>
-      <StickyConsultationButton/>
    </div>
   );
 };

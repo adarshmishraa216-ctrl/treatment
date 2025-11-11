@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import StickyConsultationButton from "./components/StickyConsultationButton"; // ✅ Import your button
+import StickyConsultationButton from "./components/StickyConsultationButton"; // ✅ Sticky button
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "",
-  description: "",
+  title: "Leeds Private Hospital",
+  description: "Excellence in Cosmetic and Reconstructive Surgery",
 };
 
 export default function RootLayout({
@@ -26,12 +26,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased relative`}
+        className={`
+          ${geistSans.variable} ${geistMono.variable} 
+          antialiased relative 
+          scroll-smooth
+          pb-[120px]    /* 👈 Safe space for sticky consultation button */
+        `}
       >
-        {/* Main page content */}
-        {children}
+        {/* ---------- Main Page Content ---------- */}
+        <main>{children}</main>
 
-        {/* Sticky bottom button visible on all pages */}
+        {/* ---------- Sticky Consultation Button ---------- */}
         <StickyConsultationButton />
       </body>
     </html>

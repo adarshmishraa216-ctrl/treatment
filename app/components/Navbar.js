@@ -15,8 +15,10 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed left-0 w-full z-50 transition-all duration-500 top-[36px] ${
-        isAtTop ? "bg-transparent" : "bg-white shadow-md"
+      className={`fixed left-0 w-full z-50 transition-all duration-500 top-[30px] ${
+        isAtTop
+          ? "bg-transparent"
+          : "bg-white/90 backdrop-blur border-b border-[#E5E5E5]"
       }`}
     >
       <div
@@ -28,7 +30,7 @@ const Navbar = () => {
         <div
           className={`flex items-center transition-all duration-500 ${
             isAtTop ? "scale-100" : "scale-90"
-          }`}
+          } w-full justify-center sm:justify-start`}
         >
           <Image
             src="/Leeds-Private-Hospital-Logo-Copper-2.svg"
@@ -39,10 +41,12 @@ const Navbar = () => {
           />
         </div>
 
-        {/* ---------- Nav Links ---------- */}
+        {/* ---------- Nav Links (Desktop Only) ---------- */}
         <div
           className={`hidden sm:flex gap-6 text-sm font-medium transition-all duration-500 ${
-            isAtTop ? "text-white text-[15px]" : "text-gray-900 text-[13px]"
+            isAtTop
+              ? "text-white text-[15px]"
+              : "text-gray-900 text-[13px]"
           }`}
         >
           <a href="#" className="hover:text-[#C29150]">
@@ -58,17 +62,6 @@ const Navbar = () => {
             MEDI SPA
           </a>
         </div>
-
-        {/* ---------- Mobile Menu Button ---------- */}
-        <button
-          className={`sm:hidden border px-3 py-[5px] rounded transition-all duration-300 ${
-            isAtTop
-              ? "border-white text-white hover:bg-white hover:text-[#C29150]"
-              : "border-[#C29150] text-[#C29150] hover:bg-[#C29150] hover:text-white"
-          }`}
-        >
-          MENU
-        </button>
 
         {/* ---------- Desktop Book Button ---------- */}
         <button
