@@ -5,10 +5,8 @@ const BeforeAfterSection = () => {
   const beforeAfterPairs = [
     { before: "/beforeafter1-1.webp", after: "/beforeafter1-2.webp" },
     { before: "/beforeafter2-1.webp", after: "/beforeafter2-2.webp" },
-    { before: "/beforeafter3-1.webp", after: "/beforeafter3-2.webp" },
-    { before: "/beforeafter4-1.webp", after: "/beforeafter4-2.webp" },
-    { before: "/beforeafter5-1.webp", after: "/beforeafter5-2.webp" },
-    { before: "/beforeafter6-1.webp", after: "/beforeafter6-2.webp" },
+    { before: "/beforeafter3-1.webp", after: "/beforeafter3-2.webp" }
+    
   ];
 
   return (

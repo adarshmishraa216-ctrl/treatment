@@ -1,74 +1,53 @@
+/* ------------------------------------------------
+   ✅ Tailwind Import (v4 syntax)
+------------------------------------------------ */
 @import "tailwindcss";
 
-/* ------------------------
+/* ------------------------------------------------
    1️⃣  Custom Font Setup
------------------------- */
+------------------------------------------------ */
 @font-face {
-  font-family: 'DM Serif Display';
-  src: url('/DM_Serif_Display/DMSerifDisplay-Regular.ttf') format('truetype');
+  font-family: "DM Serif Display";
+  src: url("/DM_Serif_Display/DMSerifDisplay-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'DM Serif Display';
-  src: url('/DM_Serif_Display/DMSerifDisplay-Bold.ttf') format('truetype');
+  font-family: "DM Serif Display";
+  src: url("/DM_Serif_Display/DMSerifDisplay-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
 }
 
-/* ------------------------
-   2️⃣  Root Color Variables
------------------------- */
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-/* ------------------------
-   3️⃣  Tailwind Theme Variables
------------------------- */
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-/* ------------------------
-   4️⃣  Dark Mode Colors
------------------------- */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-/* ------------------------
-   5️⃣  Global Styles
------------------------- */
+/* ------------------------------------------------
+   2️⃣  Global Reset & Transparency
+------------------------------------------------ */
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
   margin: 0;
   padding: 0;
+  background-color: transparent !important;
+  color: #0d1b2a;
+  scroll-behavior: smooth;
+  font-family: "Inter", sans-serif;
 }
 
-/* ------------------------
-   6️⃣  Custom Utility Class
------------------------- */
+/* ------------------------------------------------
+   3️⃣  Font Utilities
+------------------------------------------------ */
 .font-dmserif {
-  font-family: 'DM Serif Display', serif;
+  font-family: "DM Serif Display", serif;
 }
 
-/* ------------------------
-   7️⃣  Typography polish
------------------------- */
-h1, h2, h3 {
-  font-family: 'DM Serif Display', serif;
-  color: #0D1B2A;
+/* ------------------------------------------------
+   4️⃣  Typography
+------------------------------------------------ */
+h1,
+h2,
+h3 {
+  font-family: "DM Serif Display", serif;
+  margin: 0;
 }
 
 h1 {
@@ -86,32 +65,83 @@ h3 {
   line-height: 1.25;
 }
 
-/* ------------------------
-   8️⃣  Button utilities
------------------------- */
+/* ------------------------------------------------
+   5️⃣  Buttons
+------------------------------------------------ */
 .btn-primary {
-  background: #C29150;
+  background-color: #c29150;
   color: #fff;
   border-radius: 6px;
   padding: 10px 16px;
-  border: 1px solid #C29150;
-  transition: all 200ms ease;
+  border: 1px solid #c29150;
+  transition: all 0.2s ease-in-out;
 }
 
 .btn-primary:hover {
-  filter: brightness(1.05);
+  filter: brightness(1.1);
+  transform: scale(1.02);
 }
 
 .btn-secondary {
-  color: #C29150;
-  border: 1px solid #C29150;
+  color: #c29150;
+  border: 1px solid #c29150;
   border-radius: 6px;
   padding: 10px 16px;
   background: transparent;
-  transition: all 200ms ease;
+  transition: all 0.2s ease-in-out;
 }
 
 .btn-secondary:hover {
-  background: #C29150;
+  background-color: #c29150;
   color: #fff;
+}
+
+/* ------------------------------------------------
+   6️⃣  Animation (Shimmer)
+------------------------------------------------ */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2.5s linear infinite;
+}
+
+/* ------------------------------------------------
+   7️⃣  Smooth Fade-in (optional utility)
+------------------------------------------------ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease forwards;
+}
+.form-input {
+  @apply border border-gray-300 rounded-md px-3 py-2 text-[14px];
+}
+
+.label {
+  @apply text-[14px] font-medium;
+}
+
+.submit-btn {
+  @apply bg-[#C29150] hover:bg-[#a6763f] text-white text-[14px] 
+         font-semibold py-2.5 rounded-md flex items-center justify-center;
+}
+
+.spinner {
+  @apply w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin;
 }

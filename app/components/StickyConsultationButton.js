@@ -1,71 +1,78 @@
 "use client";
-
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
+import { FaCalendarCheck } from "react-icons/fa";
+import { PopupModal } from "react-calendly";
 
 const StickyConsultationButton = () => {
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const [open, setOpen] = useState(false);
+  const [rootElement, setRootElement] = useState(null);
 
-  // ---------- Scroll Function with Perfect Offset ----------
-  const scrollToConsultation = () => {
-    const section = document.getElementById("consultation-section");
-    if (section) {
-      const offset = 120; // Adjust to match your sticky button height
-      const elementPosition = section.getBoundingClientRect().top + window.scrollY;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
+  // Needed for Calendly to work in Next.js
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      setRootElement(document.body);
     }
+  }, []);
+
+  // ⭐ Disable background scroll when popup opens
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = "hidden";   // disable scroll
+    } else {
+      document.body.style.overflow = "auto";     // enable scroll
+    }
+
+    // Cleanup on unmount
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [open]);
+
+  const openCalendly = () => {
+    setOpen(true);
   };
 
-  // ---------- Scroll Listener to Show/Hide on Scroll ----------
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      // Hide when scrolling up, show when scrolling down
-      if (currentScrollY > lastScrollY) {
-        setIsVisible(true); // scrolling down → show
-      } else {
-        setIsVisible(false); // scrolling up → hide
-      }
-
-      setLastScrollY(currentScrollY);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
-
   return (
-    <div
-      className={`
-        fixed left-0 w-full
-        bg-[#C29150] text-white text-center font-semibold
-        py-3 sm:py-4
-        shadow-[0_-4px_12px_rgba(0,0,0,0.25)]
-        z-[99999] backdrop-blur-md
-        transition-transform duration-500 ease-in-out
-        ${isVisible ? "translate-y-0 bottom-0" : "translate-y-full bottom-[-100px]"}
-      `}
-    >
-      <button
-        onClick={scrollToConsultation}
+    <>
+      {/* Sticky Button */}
+      <div
         className="
-          w-full sm:w-auto px-8 py-2
-          text-[15px] sm:text-[16px]
-          uppercase tracking-wide
-          bg-[#C29150] hover:bg-[#a6763f]
-          transition-all duration-300
-          font-semibold
+          fixed bottom-0 left-0 w-full
+          bg-[#0b1927] text-white text-center
+          py-4 shadow-lg z-50
         "
       >
-        BOOK FREE CONSULTATION
-      </button>
-    </div>
+        <button
+          onClick={openCalendly}
+          className="
+            relative flex items-center justify-center gap-2
+            bg-[#C29150] hover:bg-[#a6763f]
+            text-white font-semibold
+            px-8 py-3 rounded-full
+            uppercase tracking-wide
+            transition-all duration-300 mx-auto
+            overflow-hidden shadow-md
+          "
+        >
+          <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer" />
+          <FaCalendarCheck className="text-lg relative z-10" />
+          <span className="relative z-10">Book Free Consultation</span>
+        </button>
+      </div>
+
+      {/* Calendly Popup Modal */}
+      {open && rootElement && (
+        <div className="z-[999999999] relative">
+          <PopupModal
+            url="https://calendly.com/adarshmishraa216/30min"
+            rootElement={rootElement}
+            open={open}
+            onModalClose={() => setOpen(false)}
+            branding={false}
+          />
+        </div>
+      )}
+    </>
   );
 };
 

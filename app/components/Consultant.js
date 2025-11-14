@@ -1,167 +1,180 @@
 "use client";
+
 import Image from "next/image";
 import { FaCheckCircle } from "react-icons/fa";
 import { BsArrowRight } from "react-icons/bs";
-import { motion } from "framer-motion";
+import { PopupModal } from "react-calendly";
+import { useState, useEffect } from "react";
 
 const BookConsultation = () => {
-  const consultations = [
+  const [calendlyUrl, setCalendlyUrl] = useState("");
+  const [open, setOpen] = useState(false);
+  const [rootElement, setRootElement] = useState(null);
+
+  // Calendly needs a root element (Next.js fix)
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      setRootElement(document.body);
+    }
+  }, []);
+
+  // ⭐ Disable page scroll when popup opens
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = "hidden"; // disable scrolling
+    } else {
+      document.body.style.overflow = "auto"; // enable scrolling back
+    }
+
+    return () => {
+      document.body.style.overflow = "auto"; // cleanup on unmount
+    };
+  }, [open]);
+
+  const items = [
     {
       title: "Phone / Video Consultation (Free)",
-      description:
-        "Connect with our Practice Manager from the comfort of your home. Discuss your goals, share concerns, and receive guidance through a video or phone consultation.",
+      description: "Connect with our Practice Manager from your home.",
       color: "bg-[#8B5CF6]",
+      calendly: "https://calendly.com/adarshmishraa216/30min",
     },
     {
       title: "Face-to-Face Consultation (Free)",
-      description:
-        "Meet our Practice Manager in person at Leeds Private Hospital. We’ll understand your goals, answer questions, and discuss personalised treatment options.",
+      description: "Meet our Practice Manager in person.",
       color: "bg-[#3B82F6]",
+      calendly: "https://calendly.com/adarshmishraa216/30min",
     },
     {
-      title: "Surgeon Consultation (£250, Deducted from Procedure)",
-      description:
-        "Book a private session with our Lead Surgeon for a detailed treatment discussion. The consultation fee is fully deducted from your procedure cost.",
+      title: "Surgeon Consultation (£250)",
+      description: "Private session with our Lead Surgeon.",
       color: "bg-[#22C55E]",
+      calendly: "https://calendly.com/adarshmishraa216/30min",
     },
   ];
+
+  const openCalendly = (url) => {
+    setCalendlyUrl(url);
+    setOpen(true);
+  };
 
   return (
     <section
       id="consultation-section"
-      className="relative overflow-hidden py-24 sm:py-28 px-6 sm:px-10 md:px-16 lg:px-24"
+      className="relative overflow-hidden py-14 sm:py-28 px-6 sm:px-10 md:px-16 lg:px-24"
     >
-      {/* ---------- BACKGROUND IMAGE ---------- */}
+      {/* Background */}
       <div className="absolute inset-0 -z-10">
         <Image
-          src="/conssultant.resize" // ✅ keep your image as-is
-          alt="Leeds Private Hospital Background"
+          src="/conssultant.resize"
+          alt="Background"
           fill
-          className="object-cover object-center opacity-30"
-          priority
+          className="object-cover opacity-30"
         />
-
-        {/* ---------- Soft fading overlay ---------- */}
-        <div className="absolute inset-0 bg-gradient-to-t from-white via-white/85 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-transparent" />
       </div>
 
-      {/* ---------- INNER GOLD BORDER ---------- */}
-      <div className="absolute inset-6 border border-[#C29150] pointer-events-none"></div>
+      {/* Border */}
+      <div className="absolute inset-6 border border-[#C29150] hidden sm:block -z-10"></div>
 
-      <div className="max-w-7xl mx-auto text-center relative z-10">
-        {/* ---------- GOLDEN SUBHEADING ---------- */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="flex justify-center items-center gap-4 mb-6"
-        >
+      <div className="max-w-7xl mx-auto text-center relative">
+        
+        {/* Subheading */}
+        <div className="flex justify-center items-center gap-4 mb-6">
           <div className="w-[80px] h-[1.5px] bg-[#C29150]" />
-          <span className="uppercase text-[#C29150] tracking-[0.25em] text-[13px]">
+          <span className="text-[#C29150] tracking-[0.25em] text-xs uppercase">
             Get in Touch
           </span>
           <div className="w-[80px] h-[1.5px] bg-[#C29150]" />
-        </motion.div>
+        </div>
 
-        {/* ---------- MAIN HEADING ---------- */}
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          viewport={{ once: true }}
-          className="text-[42px] sm:text-[52px] text-gray-950 mb-5 font-normal leading-tight"
+        {/* Heading */}
+        <h2
+          className="text-[40px] sm:text-[52px] font-normal text-gray-950 mb-5 leading-tight"
           style={{ fontFamily: '"DM Serif Display", serif' }}
         >
-          Book a Consultation
-        </motion.h2>
+          Book online
+        </h2>
 
-        {/* ---------- SUBTEXT ---------- */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="text-[#4B5563] text-[17px] leading-[1.8] max-w-2xl mx-auto mb-14"
-        >
-          Experience exceptional care in a calm and comfortable environment
-          where clinical excellence meets luxury. Begin your journey today.
-        </motion.p>
+        {/* Subtext */}
+        <p className="text-[#4B5563] text-[17px] max-w-2xl mx-auto leading-[1.8] mb-8">
+          Exceptional care in a calm and luxurious space.
+        </p>
 
-        {/* ---------- CHECK ICON ROW ---------- */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          viewport={{ once: true }}
-          className="flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-12 mb-20"
-        >
-          <div className="flex items-center gap-2 text-[#0D1B2A] text-[16px]">
-            <FaCheckCircle className="text-[#C29150] text-[18px]" />
-            Expert surgeon-led advice
-          </div>
-          <div className="flex items-center gap-2 text-[#0D1B2A] text-[16px]">
-            <FaCheckCircle className="text-[#C29150] text-[18px]" />
-            Free private consultation
-          </div>
-          <div className="flex items-center gap-2 text-[#0D1B2A] text-[16px]">
-            <FaCheckCircle className="text-[#C29150] text-[18px]" />
-            Transparent pricing & quote
-          </div>
-        </motion.div>
+        {/* Checklist */}
+        <div className="flex flex-col sm:flex-row justify-center items-center gap-6 sm:gap-12 mb-10">
+          {[
+            "Expert surgeon-led advice",
+            "Free private consultation",
+            "Transparent pricing & quote",
+          ].map((text, i) => (
+            <div key={i} className="flex items-center gap-2 text-[#0D1B2A]">
+              <FaCheckCircle className="text-[#C29150]" />
+              <span className="text-[16px]">{text}</span>
+            </div>
+          ))}
+        </div>
 
-        {/* ---------- CONSULTATION CARDS ---------- */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          viewport={{ once: true }}
-          className="bg-white shadow-xl rounded-xl p-10 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto backdrop-blur-sm border border-gray-100"
-        >
-          {consultations.map((item, index) => (
-            <div
+        {/* MOBILE CARDS */}
+        <div className="sm:hidden border border-[#C29150] rounded-lg p-4 bg-white/80 shadow-sm">
+          <div className="grid gap-5">
+            {items.map((item, index) => (
+              <button
+                key={index}
+                onClick={() => openCalendly(item.calendly)}
+                className="bg-white border border-gray-200 rounded-xl p-6 text-left shadow-sm hover:shadow-md hover:-translate-y-1 transition-all"
+              >
+                <div className="flex items-start gap-3 mb-3">
+                  <div className={`w-4 h-4 rounded-full ${item.color}`} />
+                  <h3 className="font-semibold text-[#0D1B2A] text-[18px]">
+                    {item.title}
+                  </h3>
+                </div>
+
+                <p className="text-gray-600 text-[15px] mb-5">
+                  {item.description}
+                </p>
+
+                <BsArrowRight className="text-[#C29150] text-[20px]" />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* DESKTOP CARDS */}
+        <div className="hidden sm:grid grid-cols-2 md:grid-cols-3 gap-6 mt-10">
+          {items.map((item, index) => (
+            <button
               key={index}
-              className="group bg-white border border-gray-100 rounded-lg p-6 text-left flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+              onClick={() => openCalendly(item.calendly)}
+              className="bg-white border border-gray-200 rounded-xl p-6 text-left shadow-sm hover:shadow-md hover:-translate-y-1 transition-all"
             >
-              <div className="flex items-start gap-3 mb-4">
-                <div className={`w-4 h-4 ${item.color} rounded-full mt-1.5`} />
-                <h3 className="text-[#0D1B2A] font-semibold text-[18px] leading-snug group-hover:text-[#C29150] transition-colors">
+              <div className="flex items-start gap-3 mb-3">
+                <div className={`w-4 h-4 rounded-full ${item.color}`} />
+                <h3 className="font-semibold text-[#0D1B2A] text-[18px]">
                   {item.title}
                 </h3>
               </div>
-              <p className="text-gray-600 text-[15px] leading-[1.8] mb-4">
-                {item.description}
-              </p>
-              <BsArrowRight className="text-[#C29150] text-[20px] opacity-80 group-hover:translate-x-1 transition-transform duration-300" />
-            </div>
+
+              <p className="text-gray-600 text-[15px] mb-5">{item.description}</p>
+
+              <BsArrowRight className="text-[#C29150] text-[20px]" />
+            </button>
           ))}
-        </motion.div>
-
-        {/* ---------- FOOTER CTA ---------- */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          viewport={{ once: true }}
-          className="mt-16 sm:mt-20"
-        >
-          {/* Visible inside border on mobile, below border on desktop */}
-          <div className="block sm:hidden border border-[#C29150] mx-6 py-6 rounded-md bg-white/70 backdrop-blur-sm shadow-sm">
-            <p className="text-[#0D1B2A] text-[15px] mb-2 font-light">OR</p>
-            <span className="uppercase text-[#0D1B2A] tracking-[0.25em] font-medium text-[14px] border-b-2 border-[#C29150] pb-[2px]">
-              Get in Touch
-            </span>
-          </div>
-
-          {/* Desktop Version (outside border, as before) */}
-          <div className="hidden sm:block">
-            <p className="text-[#0D1B2A] text-[15px] mb-2 font-light">OR</p>
-            <span className="uppercase text-[#0D1B2A] tracking-[0.25em] font-medium text-[14px] border-b-2 border-[#C29150] pb-[2px]">
-              Get in Touch
-            </span>
-          </div>
-        </motion.div>
+        </div>
       </div>
+
+      {/* Calendly Popup */}
+      {open && rootElement && (
+        <div className="z-[999999999] relative">
+          <PopupModal
+            url={calendlyUrl}
+            open={open}
+            onModalClose={() => setOpen(false)}
+            rootElement={rootElement}
+            branding={false}
+          />
+        </div>
+      )}
     </section>
   );
 };

@@ -1,4 +1,4 @@
-import React from "react";
+/*import React from "react";
 
 const TypesOfFacelift = () => {
   const faceliftTypes = [
@@ -46,8 +46,8 @@ const TypesOfFacelift = () => {
 
   return (
     <section className="bg-white py-24 px-6 sm:px-10 md:px-16 lg:px-24">
-      {/* ---------- Heading Section ---------- */}
-      <div className="text-center mb-20">
+      {/* ---------- Heading Section ---------- */
+     /* <div className="text-center mb-20">
         <div className="flex justify-center items-center gap-4 mb-2">
           <div className="w-[80px] h-[2px] bg-[#C29150]"></div>
           <span className="uppercase text-[#C29150] tracking-[0.25em] text-[14px]">
@@ -66,8 +66,8 @@ const TypesOfFacelift = () => {
         </h2>
       </div>
 
-      {/* ---------- Grid Layout ---------- */}
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-16">
+      {/* ---------- Grid Layout ---------- */
+      /*<div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-16">
         {faceliftTypes.map((type, index) => (
           <div key={index}>
             <h3
@@ -96,4 +96,4 @@ const TypesOfFacelift = () => {
   );
 };
 
-export default TypesOfFacelift;
+export default TypesOfFacelift;*/
