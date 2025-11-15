@@ -1,49 +1,27 @@
 "use client";
 import { useState, useEffect } from "react";
-import { FaCalendarCheck } from "react-icons/fa";
-import { PopupModal } from "react-calendly";
+import { FaCalendarCheck, FaTimes } from "react-icons/fa";
+import { InlineWidget } from "react-calendly";
 
 const StickyConsultationButton = () => {
   const [open, setOpen] = useState(false);
-  const [rootElement, setRootElement] = useState(null);
 
-  // Needed for Calendly to work in Next.js
-  useEffect(() => {
-    if (typeof document !== "undefined") {
-      setRootElement(document.body);
-    }
-  }, []);
-
-  // ⭐ Disable background scroll when popup opens
+  // disable body scroll
   useEffect(() => {
     if (open) {
-      document.body.style.overflow = "hidden";   // disable scroll
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = "auto";     // enable scroll
-    }
-
-    // Cleanup on unmount
-    return () => {
       document.body.style.overflow = "auto";
-    };
+    }
+    return () => (document.body.style.overflow = "auto");
   }, [open]);
-
-  const openCalendly = () => {
-    setOpen(true);
-  };
 
   return (
     <>
       {/* Sticky Button */}
-      <div
-        className="
-          fixed bottom-0 left-0 w-full
-          bg-[#0b1927] text-white text-center
-          py-4 shadow-lg z-50
-        "
-      >
+      <div className="fixed bottom-0 left-0 w-full bg-[#0b1927] text-white text-center py-4 shadow-lg z-50">
         <button
-          onClick={openCalendly}
+          onClick={() => setOpen(true)}
           className="
             relative flex items-center justify-center gap-2
             bg-[#C29150] hover:bg-[#a6763f]
@@ -60,18 +38,61 @@ const StickyConsultationButton = () => {
         </button>
       </div>
 
-      {/* Calendly Popup Modal */}
-      {open && rootElement && (
-        <div className="z-[999999999] relative">
-          <PopupModal
-            url="https://calendly.com/adarshmishraa216/30min"
-            rootElement={rootElement}
-            open={open}
-            onModalClose={() => setOpen(false)}
-            branding={false}
-          />
+      {/* Bottom Drawer */}
+      {open && (
+        <div
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-end z-[9999999]"
+          onClick={() => setOpen(false)}
+        >
+          <div
+            className="
+        w-full 
+        sm:max-w-[800px]   /* DESKTOP WIDTH REDUCED */
+        h-[100vh] 
+        bg-white 
+        rounded-t-[28px]
+        shadow-[0_-8px_30px_rgba(0,0,0,0.45)]
+        p-2 overflow-hidden
+        animate-slideUp
+      "
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div className="flex justify-between items-center mb-2 px-1">
+              <h2 className="text-lg font-semibold text-[#0D1B2A]">
+                Book Consultation
+              </h2>
+              <button
+                onClick={() => setOpen(false)}
+                className="text-[#0D1B2A] text-xl p-2 rounded-full hover:bg-black/5"
+              >
+                <FaTimes />
+              </button>
+            </div>
+
+            {/* Calendly Widget */}
+            <div className="rounded-xl overflow-hidden">
+              <InlineWidget
+                url="https://calendly.com/adarshmishraa216/30min"
+                styles={{
+                  height: "90vh",
+                }}
+              />
+            </div>
+          </div>
         </div>
       )}
+
+      {/* Drawer Slide Animation */}
+      <style>{`
+        @keyframes slideUp {
+          from { transform: translateY(100%); }
+          to { transform: translateY(0); }
+        }
+        .animate-slideUp {
+          animation: slideUp 0.35s ease-out;
+        }
+      `}</style>
     </>
   );
 };

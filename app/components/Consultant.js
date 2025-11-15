@@ -3,32 +3,18 @@
 import Image from "next/image";
 import { FaCheckCircle } from "react-icons/fa";
 import { BsArrowRight } from "react-icons/bs";
-import { PopupModal } from "react-calendly";
+import { InlineWidget } from "react-calendly";
+import { FaTimes } from "react-icons/fa";
 import { useState, useEffect } from "react";
 
 const BookConsultation = () => {
-  const [calendlyUrl, setCalendlyUrl] = useState("");
   const [open, setOpen] = useState(false);
-  const [rootElement, setRootElement] = useState(null);
+  const [calendlyUrl, setCalendlyUrl] = useState("");
 
-  // Calendly needs a root element (Next.js fix)
+  // Disable scroll when drawer is open
   useEffect(() => {
-    if (typeof document !== "undefined") {
-      setRootElement(document.body);
-    }
-  }, []);
-
-  // ⭐ Disable page scroll when popup opens
-  useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden"; // disable scrolling
-    } else {
-      document.body.style.overflow = "auto"; // enable scrolling back
-    }
-
-    return () => {
-      document.body.style.overflow = "auto"; // cleanup on unmount
-    };
+    document.body.style.overflow = open ? "hidden" : "auto";
+    return () => (document.body.style.overflow = "auto");
   }, [open]);
 
   const items = [
@@ -52,7 +38,8 @@ const BookConsultation = () => {
     },
   ];
 
-  const openCalendly = (url) => {
+  // Open Calendly Drawer
+  const openDrawer = (url) => {
     setCalendlyUrl(url);
     setOpen(true);
   };
@@ -77,7 +64,6 @@ const BookConsultation = () => {
       <div className="absolute inset-6 border border-[#C29150] hidden sm:block -z-10"></div>
 
       <div className="max-w-7xl mx-auto text-center relative">
-        
         {/* Subheading */}
         <div className="flex justify-center items-center gap-4 mb-6">
           <div className="w-[80px] h-[1.5px] bg-[#C29150]" />
@@ -120,7 +106,7 @@ const BookConsultation = () => {
             {items.map((item, index) => (
               <button
                 key={index}
-                onClick={() => openCalendly(item.calendly)}
+                onClick={() => openDrawer(item.calendly)}
                 className="bg-white border border-gray-200 rounded-xl p-6 text-left shadow-sm hover:shadow-md hover:-translate-y-1 transition-all"
               >
                 <div className="flex items-start gap-3 mb-3">
@@ -145,7 +131,7 @@ const BookConsultation = () => {
           {items.map((item, index) => (
             <button
               key={index}
-              onClick={() => openCalendly(item.calendly)}
+              onClick={() => openDrawer(item.calendly)}
               className="bg-white border border-gray-200 rounded-xl p-6 text-left shadow-sm hover:shadow-md hover:-translate-y-1 transition-all"
             >
               <div className="flex items-start gap-3 mb-3">
@@ -163,18 +149,61 @@ const BookConsultation = () => {
         </div>
       </div>
 
-      {/* Calendly Popup */}
-      {open && rootElement && (
-        <div className="z-[999999999] relative">
-          <PopupModal
-            url={calendlyUrl}
-            open={open}
-            onModalClose={() => setOpen(false)}
-            rootElement={rootElement}
-            branding={false}
-          />
+      {/* -------------------- CALENDLY DRAWER -------------------- */}
+      {open && (
+        <div
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-end z-[9999999]"
+          onClick={() => setOpen(false)}
+        >
+          <div
+            className="
+              w-full 
+              sm:max-w-[800px]   /* DESKTOP WIDTH */
+              h-[100vh] 
+              bg-white 
+              rounded-t-[28px]
+              shadow-[0_-8px_30px_rgba(0,0,0,0.45)]
+              p-4 overflow-hidden
+              animate-slideUp
+            "
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div className="flex justify-between items-center mb-2 px-1">
+              <h2 className="text-lg font-semibold text-[#0D1B2A]">
+                Book Consultation
+              </h2>
+              <button
+                onClick={() => setOpen(false)}
+                className="text-[#0D1B2A] text-xl p-2 rounded-full hover:bg-black/5"
+              >
+                <FaTimes />
+              </button>
+            </div>
+
+            {/* Calendly Inside */}
+            <div className="rounded-xl overflow-hidden">
+              <InlineWidget
+                url={calendlyUrl}
+                styles={{
+                  height: "80vh",
+                }}
+              />
+            </div>
+          </div>
         </div>
       )}
+
+      {/* Drawer Animation */}
+      <style>{`
+        @keyframes slideUp {
+          from { transform: translateY(100%); }
+          to { transform: translateY(0); }
+        }
+        .animate-slideUp {
+          animation: slideUp 0.35s ease-out;
+        }
+      `}</style>
     </section>
   );
 };

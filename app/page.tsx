@@ -27,10 +27,11 @@ const Page = () => {
       <HeroSection/>
       <TrustBar/>
       <Procedure/>
+      <Beforeandafter/>
       <Facelift/>
       <FaceRejuvenation/>
       <Benefits/>
-      <Beforeandafter/>
+      
       
       
       <Key/>

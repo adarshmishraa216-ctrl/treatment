@@ -2,8 +2,9 @@
 import React, { useState, useEffect } from "react";
 import { FaDesktop, FaTimes } from "react-icons/fa";
 import Image from "next/image";
-import DatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker.css";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 
 const Page = () => {
   // ---------- FORM STATE ----------
@@ -131,18 +132,16 @@ const Page = () => {
   // ---------- RENDER ----------
   return (
     <section className="relative w-full overflow-visible">
-
       {/* ---------------- HERO VIDEO ---------------- */}
-      <div className="relative min-h-[90vh] sm:min-h-[85vh] flex items-center justify-center w-full">
-
+      <div className="relative min-h-[90vh] sm:min-h-[85vh] flex items-center justify-center max-w-[1500px] w-full mx-auto">
         {/* LOGO */}
-        <div className="absolute top-6 left-0 right-0 z-30 flex justify-center">
+        <div className="absolute top-10 left-0 right-0 z-30 flex justify-center">
           <Image
             src="/Leeds-Private-Hospital-Logo-Copper-2.svg"
             alt="Leeds Hospital Logo"
             width={120}
             height={120}
-            className="object-contain drop-shadow-xl scale-125 lg:scale-150"
+            className="object-contain drop-shadow-xl scale-170 lg:scale-190"
           />
         </div>
 
@@ -161,11 +160,10 @@ const Page = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/40" />
 
         {/* ---------------- CONTENT ---------------- */}
-        <div className="relative z-20 flex flex-col sm:flex-row items-center justify-between w-full px-6 sm:px-10 text-white">
+        <div className="relative z-20 flex flex-col sm:flex-row items-center justify-between w-full max-w-[1450px] mx-auto px-6 sm:px-10 text-white">
 
           {/* LEFT TEXT */}
           <div className="flex flex-col justify-center w-full sm:w-1/2 -mt-20 sm:mt-0">
-
             <div className="flex items-center gap-3 mb-5">
               <h4 className="text-[#C29150] uppercase tracking-[0.25em] text-sm sm:text-base">
                 FACELIFT
@@ -174,11 +172,13 @@ const Page = () => {
             </div>
 
             <h1 className="font-dmserif text-[34px] sm:text-[56px] leading-tight mb-6">
-              Facelift Surgery at <br className="hidden sm:block" /> Leeds Private Hospital
+              Facelift Surgery at <br className="hidden sm:block" /> Leeds
+              Private Hospital
             </h1>
 
             <p className="text-[15px] sm:text-[17px] text-white/90 mb-8 max-w-md">
-              Welcome to Leeds Private Hospital, where we specialise in advanced facelift and neck lift surgeries.
+              Welcome to Leeds Private Hospital, where we specialise in advanced
+              facelift and neck lift surgeries.
             </p>
 
             <div className="flex items-center gap-3 mb-8">
@@ -187,7 +187,6 @@ const Page = () => {
                 Virtual and in-person consultations
               </span>
             </div>
-
           </div>
 
           {/* ---------------- DESKTOP FORM ---------------- */}
@@ -249,6 +248,7 @@ const Page = () => {
               </button>
 
               <textarea
+                id="message-box"
                 rows={3}
                 placeholder="Message / Treatment Interest"
                 value={form.message}
@@ -260,24 +260,19 @@ const Page = () => {
                 {loading ? <span className="spinner" /> : "BOOK NOW"}
               </button>
 
-              {status && (
-                <p className="text-center text-sm mt-2">{status}</p>
-              )}
+              {status && <p className="text-center text-sm mt-2">{status}</p>}
             </form>
           </div>
-
         </div>
       </div>
 
       {/* ---------------- MOBILE FORM ---------------- */}
       <div className="sm:hidden relative -mt-[280px] z-[30] bg-white w-[90%] mx-auto rounded-2xl shadow-2xl px-5 py-6 flex flex-col gap-3">
-
         <h3 className="text-[#C29150] font-semibold text-[18px] uppercase text-center">
           Book Consultation
         </h3>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-
           <input
             placeholder="Full Name"
             value={form.name}
@@ -325,6 +320,7 @@ const Page = () => {
           </button>
 
           <textarea
+            id="message-box"
             rows={3}
             placeholder="Message / Treatment Interest"
             value={form.message}
@@ -336,31 +332,30 @@ const Page = () => {
             {loading ? <span className="spinner" /> : "BOOK NOW"}
           </button>
 
-          {status && (
-            <p className="text-center text-sm">{status}</p>
-          )}
+          {status && <p className="text-center text-sm">{status}</p>}
         </form>
       </div>
 
       {/* ---------- BOTTOM DRAWER (DATE / TIME) ---------- */}
       {drawerOpen && (
-
         <div
           className="fixed inset-0 z-[999] flex justify-center items-end bg-black/50 backdrop-blur-sm transition-all duration-300"
-          onClick={closeDrawer}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              closeDrawer(); // only close when clicking OUTSIDE the drawer
+            }
+          }}
           role="dialog"
           aria-modal="true"
         >
-
           <div
             className={`${
               drawerMode === "date"
                 ? "w-full sm:w-[520px] p-6"
-                : "w-[240px] p-4"
+                : "w-[400px] p-4"
             } bg-white rounded-t-[32px] shadow-[0_-8px_30px_rgba(0,0,0,0.35)] max-h-[75vh] overflow-auto animate-slideUp border-t-[6px] border-[#C29150]`}
             onClick={(e) => e.stopPropagation()}
           >
-
             {/* Header */}
             <h3 className="text-2xl font-semibold text-[#0D1B2A] tracking-wide mb-4 text-center">
               {drawerMode === "date" ? "Select Date" : "Select Time"}
@@ -368,50 +363,128 @@ const Page = () => {
 
             {/* Body */}
             <div className="pt-2 flex justify-center">
-
-              {/* DATE DRAWER */}
+              {/* ---------------- DATE DRAWER ---------------- */}
               {drawerMode === "date" && (
-                <DatePicker
-                  inline
-                  selected={form.date}
-                  onChange={(d) => {
-                    updateField("date", d);
-                    closeDrawer();
-                  }}
-                  minDate={new Date()}
-                  calendarClassName="rounded-2xl shadow-xl border border-gray-200 p-10 w-full"
-                  dayClassName={() =>
-                    "rounded-full hover:bg-[#C29150]/20 transition cursor-pointer"
-                  }
-                />
+                <div className="w-full">
+                  <LocalizationProvider dateAdapter={AdapterDateFns}>
+                    <DateCalendar
+                      value={form.date}
+                      onChange={(newValue) => {
+                        updateField("date", newValue);
+
+                        // 👉 Switch to TIME drawer (and keep drawer open)
+                        setTimeout(() => {
+                          setDrawerMode("time");
+                          setDrawerOpen(true);
+                        }, 150);
+                      }}
+                      minDate={new Date()}
+                      slotProps={{
+                        day: {
+                          sx: {
+                            borderRadius: "12px",
+                            "&:hover": {
+                              backgroundColor: "rgba(194,145,80,0.15)",
+                            },
+                          },
+                        },
+                        calendar: {
+                          sx: {
+                            padding: 0,
+                            margin: 0,
+                            border: "none",
+                          },
+                        },
+                        root: {
+                          sx: {
+                            padding: 0,
+                            border: "none",
+                            boxShadow: "none",
+                          },
+                        },
+                      }}
+                      sx={{
+                        width: "100%",
+                        padding: 0,
+                        border: "none",
+                        boxShadow: "none",
+                        "& .MuiPickersCalendarHeader-root": { padding: 0 },
+                        "& .MuiDayCalendar-monthContainer": { padding: 0 },
+                        "& .MuiDayCalendar-weekContainer": { margin: 0 },
+                      }}
+                    />
+                  </LocalizationProvider>
+                </div>
               )}
 
-              {/* TIME DRAWER */}
+              {/* ---------------- TIME DRAWER (GOOGLE GRID STYLE) ---------------- */}
               {drawerMode === "time" && (
-                <DatePicker
-                  inline
-                  selected={form.time || new Date()}
-                  onChange={(t) => {
-                    updateField("time", t);
-                    closeDrawer();
-                  }}
-                  showTimeSelect
-                  showTimeSelectOnly
-                  timeIntervals={15}
-                  dateFormat="h:mm aa"
-                  calendarClassName="rounded-xl shadow-lg border border-gray-200 p-4"
-                  timeClassName={() =>
-                    "rounded-lg px-3 py-2 hover:bg-[#C29150]/20 cursor-pointer transition"
-                  }
-                />
+                <div className="w-full px-4">
+                  <div className="grid grid-cols-2 gap-4">
+                    {[
+                      "10:00 AM",
+                      "10:15 AM",
+                      "10:30 AM",
+                      "10:45 AM",
+                      "11:00 AM",
+                      "11:15 AM",
+                      "11:30 AM",
+                      "11:45 AM",
+                      "12:00 PM",
+                      "12:15 PM",
+                      "12:30 PM",
+                      "12:45 PM",
+                      "1:00 PM",
+                      "1:15 PM",
+                      "1:30 PM",
+                      "1:45 PM",
+                    ].map((timeString, index) => (
+                      <button
+                        key={index}
+                        className="
+            border border-gray-300 rounded-xl py-3 text-center
+            text-[#0D1B2A] text-[15px] font-medium
+            hover:bg-[#C29150]/10 hover:border-[#C29150]
+            transition-all duration-200
+          "
+                        onClick={() => {
+                          // Convert time string to Date object
+                          const [time, modifier] = timeString.split(" ");
+                          let [hours, minutes] = time.split(":");
+
+                          hours = parseInt(hours);
+                          minutes = parseInt(minutes);
+
+                          if (modifier === "PM" && hours !== 12) hours += 12;
+                          if (modifier === "AM" && hours === 12) hours = 0;
+
+                          const selectedTime = new Date();
+                          selectedTime.setHours(hours, minutes, 0);
+
+                          // Update time value
+                          updateField("time", selectedTime);
+
+                          // Close drawer
+                          closeDrawer();
+
+                          // Auto-focus message textarea after drawer animation
+                          setTimeout(() => {
+                            const textarea =
+                              document.getElementById("message-box");
+                            if (textarea) textarea.focus();
+                          }, 300);
+                        }}
+                      >
+                        {timeString}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               )}
-
             </div>
-
           </div>
         </div>
       )}
-
     </section>
   );
 };
