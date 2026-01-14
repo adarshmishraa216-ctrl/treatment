@@ -18,8 +18,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Leeds Private Hospital",
+  title: "Face rejuvenation & contouring from £250-Leeds private hospital",
   description: "Excellence in Cosmetic and Reconstructive Surgery",
+  icons: {
+    icon: "/ChatGPT Image Nov 17, 2025, 04_45_04 PM.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

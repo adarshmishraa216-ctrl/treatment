@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  turbopack: {
+    root: "/Users/adarshkumar/Desktop/treatment/my-next-app",
+  },
 };
 
 export default nextConfig;
